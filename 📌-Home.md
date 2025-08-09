@@ -1,17 +1,28 @@
 # 📌 Lets browse — Backend Wiki
 
-Welcome! This wiki tracks the backend for the **Lets browse** project.
+A community marketplace where **any logged-in user can post items** and **everyone can browse** (Amazon-inspired, but peer-to-peer).
 
-## Quick Links
-- [📌 Setup & Run](Setup-&-Run)
-- [📌 Database Schema](Database-Schema)
-- [📌 API Endpoints](API-Endpoints)
-- [📌 Roadmap / Tasks](Roadmap-&-Tasks)
+## ✨ Core features
+- 🧑‍💻 Sign up / log in
+- 📦 Post items (any user can be a seller)
+- 🔎 Browse & search items (filter by category, text, price)
+- 🛒 Cart with quantity per item
+- 💟 Wishlist (save for later)
+- ⭐ Reviews on items
 
-## Status
-- Express + Sequelize ✅ (Phase 0 complete)
-- DB ready for migrations ✅
-- Next: implement your project features (auth, browsing, saving items, etc.)
+## 🧭 Non-goals (for now)
+- ❌ Payments/checkout
+- ❌ Shipping & orders
+- ❌ Admin dashboards
 
-## Tech Stack
-Node • Express • Sequelize • SQLite (dev) • Postgres (prod) • CSRF • Helmet • CORS
+## 🔤 Terminology
+- **Item**: A product posted by a user (owner).
+- **Owner**: The user who created an item.
+- **Wishlist**: User’s saved items.
+- **Cart**: User’s intended purchases with quantities.
+
+## Quick links
+- [🗂 Database Schema](Database-Schema)
+- [🔌 API Endpoints](API-Endpoints)
+- [👤 User Stories](User-Stories)
+- [🗂 Kanban](Kanban)
