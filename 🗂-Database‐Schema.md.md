@@ -1,125 +1,79 @@
-# 🗂 Database Schema
+// -------------------------------
+// Lets-browse — DBML schema
+// -------------------------------
 
-1. 📌 Users
+Table users {
+  id              int            [pk, increment]
+  username        varchar(50)    [unique, not null]
+  email           varchar(255)   [unique, not null]
+  hashedPassword  varchar        [not null]
+  firstName       varchar
+  lastName        varchar
+  address         varchar
+  createdAt       timestamp      [not null, default: `now()`]
+  updatedAt       timestamp      [not null, default: `now()`]
+}
 
-* id PK
+Table categories {
+  id         int           [pk, increment]
+  name       varchar(100)  [unique, not null]
+  createdAt  timestamp     [not null, default: `now()`]
+  updatedAt  timestamp     [not null, default: `now()`]
+}
 
-* username VARCHAR(50) UNIQUE NOT NULL
+Table listings {                     // what users post
+  id          int             [pk, increment]
+  ownerId     int             [not null, ref: > users.id]
+  categoryId  int             [not null, ref: > categories.id]
+  name        varchar(150)    [not null]
+  description text
+  price       numeric(10,2)   [not null]
+  imageUrl    varchar
+  createdAt   timestamp       [not null, default: `now()`]
+  updatedAt   timestamp       [not null, default: `now()`]
+}
 
-* email VARCHAR(255) UNIQUE NOT NULL
+Table cart_items {
+  id         int        [pk, increment]
+  userId     int        [not null, ref: > users.id]
+  listingId  int        [not null, ref: > listings.id]
+  quantity   int        [not null, default: 1]
+  createdAt  timestamp  [not null, default: `now()`]
+  updatedAt  timestamp  [not null, default: `now()`]
 
-* hashedPassword STRING NOT NULL
+  Indexes {
+    (userId, listingId) [unique]   // one row per listing in a user's cart
+  }
+}
 
-* firstName VARCHAR(100)
+Table reviews {
+  id         int        [pk, increment]
+  userId     int        [not null, ref: > users.id]
+  listingId  int        [not null, ref: > listings.id]
+  rating     int        [not null]  // 1–5 (enforce via app/DB constraint)
+  comment    text
+  createdAt  timestamp  [not null, default: `now()`]
+  updatedAt  timestamp  [not null, default: `now()`]
 
-* lastName VARCHAR(100)
+  Indexes {
+    (userId, listingId) [unique]   // one review per user per listing
+  }
+}
 
-* address VARCHAR(255)
+Table wishlists {
+  id         int        [pk, increment]
+  userId     int        [not null, ref: > users.id]
+  listingId  int        [not null, ref: > listings.id]
+  createdAt  timestamp  [not null, default: `now()`]
+  updatedAt  timestamp  [not null, default: `now()`]
 
-* createdAt TIMESTAMP NOT NULL
+  Indexes {
+    (userId, listingId) [unique]   // prevent duplicates
+  }
+}
 
-* updatedAt TIMESTAMP NOT NULL
-
-2. 📌 Categories
-
-* id PK
-
-* name VARCHAR(100) UNIQUE NOT NULL
-
-* createdAt TIMESTAMP NOT NULL
-
-* updatedAt TIMESTAMP NOT NULL
-
-3. 📌 Listings (what users post; replaces Items/Products)
-
-* id PK
-
-* ownerId INT FK → users(id) NOT NULL
-
-* categoryId INT FK → categories(id) NOT NULL
-
-* name VARCHAR(150) NOT NULL
-
-* description TEXT
-
-* price NUMERIC(10,2) NOT NULL
-
-* imageUrl VARCHAR(2048)
-
-* createdAt TIMESTAMP NOT NULL
-
-* updatedAt TIMESTAMP NOT NULL
-
-4. 📌 CartItems
-
-* id PK
-
-* userId INT FK → users(id) NOT NULL
-
-* listingId INT FK → listings(id) NOT NULL
-
-* quantity INT NOT NULL DEFAULT 1
-
-* createdAt TIMESTAMP NOT NULL
-
-* updatedAt TIMESTAMP NOT NULL
-
-* unique(userId, listingId)
-
-5. 📌 Reviews
-
-* id PK
-
-* userId INT FK → users(id) NOT NULL
-
-* listingId INT FK → listings(id) NOT NULL
-
-* rating INT NOT NULL CHECK 1–5
-
-* comment TEXT
-
-* createdAt TIMESTAMP NOT NULL
-
-* updatedAt TIMESTAMP NOT NULL
-
-* unique(userId, listingId)
-
-6. 📌 Wishlists
-
-* id PK
-
-* userId INT FK → users(id) NOT NULL
-
-* listingId INT FK → listings(id) NOT NULL
-
-* createdAt TIMESTAMP NOT NULL
-
-* updatedAt TIMESTAMP NOT NULL
-
-* unique(userId, listingId)
-
-7. 📌 Removed / Deferred
-
-* Remove roles/restrictions on users
-
-* Remove legacy Customers/Accounts tables
-
-* Remove separate Items line-item table
-
-* Ignore the Orders table for now
-
-8. 📌 Migration To-Do (Sequelize)
-
-* Rename table: Items → Listings
-
-* Drop column: Listings.quantity
-
-* Change column: Listings.price → DECIMAL(10,2)
-
-* Create table: CartItems (fields above) with unique(userId, listingId) and cascading FKs
-
-* Update FKs: rename itemId → listingId in Reviews/Wishlists (or add listingId then drop itemId)
-
-* Drop legacy tables no longer used (Customers, Accounts, Orders, old Cart)
-
-* Ensure all tables have createdAt/updatedAt with defaults where needed
+// Removed / not included per requirements:
+// - roles on users
+// - customers / accounts tables
+// - items line-item table
+// - orders table (ignored for now)
