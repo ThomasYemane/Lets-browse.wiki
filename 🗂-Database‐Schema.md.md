@@ -1,6 +1,6 @@
-// -------------------------------
-// Lets-browse — DBML schema
-// -------------------------------
+
+📌  Lets-browse — DBML schema
+
 
 Table users {
   id              int            [pk, increment]
@@ -71,3 +71,9 @@ Table wishlists {
     (userId, listingId) [unique]   // prevent duplicates
   }
 }
+
+// Removed / not included per requirements:
+// - roles on users
+// - customers / accounts tables
+// - items line-item table
+// - orders table (ignored for now)
