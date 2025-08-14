@@ -45,7 +45,7 @@ listingId | int | not null, ref: > listings.id | —
 quantity | int | not null | 1
 createdAt | timestamp | not null | now()
 updatedAt | timestamp | not null | now()
-ndexes
+Indexes
 
 (userId, listingId) unique
 
